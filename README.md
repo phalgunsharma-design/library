@@ -1,0 +1,1 @@
+This web application is an online bookstore platform that enables users to browse, search, and order books easily. It includes features such as book listing, search, shopping cart, user login, and order placement, providing a smooth and user-friendly online book purchasing experience.
