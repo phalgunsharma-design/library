@@ -1,0 +1,219 @@
+/* ===============================
+   BASE + DEFAULT VARIABLES
+   =============================== */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* 🔥 DEFAULT FALLBACK */
+  --bg: #f8fafc;
+  --text: #111827;
+  --card-bg: #ffffff;
+  --nav-bg: #f1f5f9;
+  --nav-text: #0f172a;
+  --border: #e5e7eb;
+}
+
+/* ===============================
+   HEIGHT FIX
+   =============================== */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* ===============================
+   THEME OVERRIDES
+   =============================== */
+body.light {
+  --text: #111827;
+  --card-bg: #ffffff;
+  --nav-bg: #f1f5f9;
+  --nav-text: #0f172a;
+  --border: #e5e7eb;
+}
+
+body.dark {
+  --text: #f8fafc;
+  --card-bg: #1e293b;
+  --nav-bg: #1e293b;
+  --nav-text: #f8fafc;
+  --border: #334155;
+}
+
+/* ===============================
+   BODY BACKGROUND (🔥 IMPORTANT)
+   =============================== */
+body {
+  background-color: var(--bg); /* JS CHANGES THIS */
+  color: var(--text);
+  position: relative;
+
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* ROOT MUST BE TRANSPARENT */
+#root {
+  min-height: 100%;
+  background: transparent;
+}
+
+/* ===============================
+   GLOBAL ELEMENTS
+   =============================== */
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* ===============================
+   BUTTONS
+   =============================== */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+
+  background-color: var(--card-bg);
+  color: var(--text);
+
+  transition: 0.25s;
+}
+
+button:hover {
+  border-color: #646cff;
+}
+
+button:focus {
+  outline: 3px solid #646cff;
+}
+
+/* ===============================
+   INPUTS
+   =============================== */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+
+  border: 1px solid var(--border);
+  background-color: var(--card-bg);
+  color: var(--text);
+}
+
+/* ===============================
+   FORM BOX
+   =============================== */
+.form-box {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 25px;
+  border-radius: 12px;
+
+  background-color: var(--card-bg);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ===============================
+   CARDS
+   =============================== */
+.card {
+  background-color: var(--card-bg);
+  color: var(--text);
+  border-radius: 12px;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+}
+
+/* ===============================
+   TABLES
+   =============================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table th,
+table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+table th {
+  font-weight: bold;
+}
+
+/* ===============================
+   OPTIONS
+   =============================== */
+option {
+  background-color: var(--card-bg);
+  color: var(--text);
+}
+
+/* ===============================
+   BACKGROUND ANIMATION
+   =============================== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    120deg,
+    #38bdf8,
+    #6366f1,
+    #22c55e
+  );
+
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  opacity: 0.15;
+}
+
+/* DARK MODE */
+body.dark::before {
+  background: linear-gradient(
+    120deg,
+    #020617,
+    #1e293b,
+    #0f172a
+  );
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
